@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Calculator</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="container">
+        <div class="calculator">
+            <!-- Заголовок -->
+            <div class="header">
+                <h1>Калькулятор</h1>
+
+                <div class="theme-toggle">
+                    <button onclick="toggleTheme">🌙</button>
+                    <!-- Кнопка для переключения темы (светлая/тёмная), 
+                     при нажатии вызывается функция toggleTheme() -->
+                </div>
+            </div>
+
+            <div class="display">
+                <div class="previous-operation" id="previous"></div>
+                <!-- Блок для отображения предыдущей операции -->
+
+                <input type="text" id="result" readonly>
+                <!-- Поле для вывода текущего результата, readonly делает его только для чтения -->
+            </div>
+
+            <div class="buttons">
+                <!-- Первый ряд кнопок -->
+                <button class="btn clear" onclick="clearDisplay()">C</button>
+                <!-- Кнопка "C" очищает весь дисплей, вызывает функцию clearDisplay() -->
+
+                <button class="btn operator" onclick="deleteLast()">⌫</button>
+                <!-- Кнопка "⌫" удаляет последний символ, вызывает функцию deleteLast() -->
+
+                <button class="btn operator" onclick="setOperator('/')">/</button>
+                <!-- Кнопка деления, вызывает функцию setOperator с аргументом "/" -->
+
+                <button class="btn operator" onclick="setOperator('*')">×</button>
+                <!-- Кнопка умножения, вызывает setOperator("*") -->
+
+                <!-- Второй ряд кнопок -->
+                <button class="btn number" onclick="appendToDisplay('7')">7</button>
+                <!-- Кнопка "7", добавляет цифру 7 в дисплей -->
+                <button class="btn number" onclick="appendToDisplay('8')">8</button>
+                <button class="btn number" onclick="appendToDisplay('9')">9</button>
+                <button class="btn operator" onclick="setOperator('-')">-</button>
+                <!-- Кнопка минус -->
+
+                <!-- Третий ряд кнопок -->
+                <button class="btn number" onclick="appendToDisplay('4')">4</button>
+                <button class="btn number" onclick="appendToDisplay('5')">5</button>
+                <button class="btn number" onclick="appendToDisplay('6')">6</button>
+                <button class="btn operator" onclick="setOperator('+')">+</button>
+                <!-- Кнопка плюс -->
+
+
+                <!-- Четвертый и пятый ряды кнопок -->
+                 <button class="btn number" onclick="appendToDisplay('1')">1</button>
+                 <button class="btn number" onclick="appendToDisplay('2')">2</button>
+                 <button class="btn number" onclick="appendToDisplay('3')">3</button>
+                 <button class="btn operator" onclick="calculate()">=</button>
+                 
+                 <button class="btn number zero" onclick="appendToDisplay('0')">0</button>
+                <!-- Кнопка 0, добавляет цифру 0 в дисплей -->
+                <button class="btn number" onclick="appendToDisplay('.')">.</button>
+                <!-- Кнопка точки для десятичных чисел -->
+                <button class="btn special" onclick="calculatePercentage()">%</button>
+                <!-- Кнопка процента, вызывает функцию calculatePercentage() -->
+            </div>
+
+        </div>
+    </div>
+
+    
+    <script src="script.js"></script>
+    <!-- Подключение внешнего JavaScript-файла, где реализована логика калькулятора -->
+
+</body>
+
+</html>
